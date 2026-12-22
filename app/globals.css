@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: 79 70 229;
+  --color-primary-dark: 67 56 202;
+  --color-secondary: 14 165 233;
+  --color-background: 255 255 255;
+  --color-soft-background: 245 247 255;
+  --color-text: 15 23 42;
+  --color-muted-text: 71 85 105;
+  --color-border: 226 232 240;
+  --color-error: 220 38 38;
+  --color-whatsapp: 37 211 102;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-text));
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(79, 70, 229, 0.18);
+}
+
+@layer components {
+  .section-heading {
+    @apply text-balance text-center text-3xl font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-4xl;
+  }
+
+  .form-label {
+    @apply mb-2 block text-sm font-bold text-ink;
+  }
+
+  .form-input {
+    @apply min-h-12 w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-primary focus:ring-4 focus:ring-primary/10;
+  }
+
+  .form-error {
+    @apply mt-2 text-sm font-medium text-danger;
+  }
+}
+
+.hero-glow {
+  background:
+    radial-gradient(circle at 36% 34%, rgba(79, 70, 229, 0.16), transparent 34%),
+    radial-gradient(circle at 68% 42%, rgba(14, 165, 233, 0.13), transparent 32%);
+  filter: blur(10px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
