@@ -123,13 +123,16 @@ export default function CTAForm() {
   };
 
   return (
-    <section id="book" className="scroll-mt-4 px-5 py-20 sm:py-24" aria-labelledby="form-heading">
-      <Reveal className="mx-auto max-w-3xl">
-        <div className="text-center">
-          <h2 id="form-heading" className="section-heading">
+    <section id="book" className="scroll-mt-24 border-t border-line bg-soft/70 px-5 py-16 sm:py-20" aria-labelledby="form-heading">
+      <Reveal className="mx-auto max-w-6xl">
+        <div className="grid items-start gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-12">
+        <div className="text-center lg:sticky lg:top-28 lg:pt-8 lg:text-left">
+          <p className="section-eyebrow">{form.eyebrow}</p>
+          <h2 id="form-heading" className="mt-3 text-balance text-3xl font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-4xl lg:text-5xl">
             {form.heading}
           </h2>
-          <ul className="mt-6 flex flex-col items-center justify-center gap-3 text-sm font-semibold text-muted sm:flex-row sm:flex-wrap sm:gap-x-6">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted sm:text-lg lg:mx-0">{form.description}</p>
+          <ul className="mt-7 flex flex-col items-center gap-3 text-sm font-semibold text-muted lg:items-start">
             {form.points.map((point) => (
               <li key={point} className="flex items-center gap-2">
                 <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-5 w-5 text-primary">
@@ -144,7 +147,7 @@ export default function CTAForm() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="mt-10 rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-8"
+          className="rounded-3xl border border-line bg-white p-5 shadow-soft sm:p-8"
         >
           <div className="grid gap-6 sm:grid-cols-2">
             {inputFields.map(({ name, type, autoComplete, inputMode }) => {
@@ -230,6 +233,7 @@ export default function CTAForm() {
           </Button>
           <p className="mt-3 text-center text-sm text-muted">{form.trust}</p>
         </form>
+        </div>
       </Reveal>
     </section>
   );

@@ -39,7 +39,15 @@ body {
 
 @layer components {
   .section-heading {
-    @apply text-balance text-center text-3xl font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-4xl;
+    @apply mt-3 text-balance text-center text-3xl font-extrabold leading-tight tracking-[-0.035em] text-ink sm:text-4xl lg:text-5xl;
+  }
+
+  .section-eyebrow {
+    @apply text-xs font-extrabold uppercase tracking-[0.2em] text-primary;
+  }
+
+  .section-description {
+    @apply mx-auto mt-4 max-w-2xl text-center text-base leading-7 text-muted sm:text-lg;
   }
 
   .form-label {
